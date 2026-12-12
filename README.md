@@ -81,3 +81,6 @@ Legacy ZYX wordmark icon choices have been removed from the app icon picker. The
 ### LYNE rebrand follow-up
 
 Visible Settings, dock, admin-device, and diagnostic-log labels use LYNE. The Settings admin check now safely handles unavailable or failed requests so a network error does not interrupt opening Settings.
+
+
+<!-- Settings icon preview crash fix: Settings now uses the LYNE default icon preview after legacy ZYX wordmark previews were removed. -->
