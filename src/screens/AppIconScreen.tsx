@@ -8,8 +8,8 @@ import { useT } from '../i18n';
 import { Group, GROUP_COLORS, PageHeader } from '../components/SettingsUI';
 import { showToast } from '../components/toastBridge';
 import { LinearGradient } from 'expo-linear-gradient';
-import { APP_ICONS, PARTNER_ICONS, SEASONAL_ICONS, WORD_COLORS, WORD_PREVIEWS, WORD_SHAPES, appIconPending, currentAppIcon, parseWordIcon, setAppIcon, wordIconId } from '../data/appIcons';
-import type { AppIcon, WordColor, WordShape } from '../data/appIcons';
+import { APP_ICONS, PARTNER_ICONS, SEASONAL_ICONS, appIconPending, currentAppIcon, setAppIcon } from '../data/appIcons';
+import type { AppIcon } from '../data/appIcons';
 import { Tap } from '../components/Tap';
 
 // Settings → App icon: pick the home screen icon from the collection built into the app (30/11/2026)
@@ -22,15 +22,7 @@ export function AppIconScreen() {
   const [waiting, setWaiting] = React.useState(() => appIconPending());
   const pop = theme.style === 'pop';
   const nameOf = (icon: AppIcon) => (icon.labelKey ? t(icon.labelKey) : icon.label);
-  // Wordmark icons: the shape and the colour are picked apart, the icon is the pair
-  const word = parseWordIcon(current);
   const ring = pop ? '#111111' : theme.colors.accent;
-  const pickShape = (shape: WordShape) => pick(wordIconId(shape, word?.color ?? 'Indigo'));
-  const pickColor = (color: WordColor) => pick(wordIconId(word?.shape ?? 'Zxal', color));
-  const shapeInfo = word ? WORD_SHAPES.find((x) => x.key === word.shape) : undefined;
-  // The app's own icon has no id (null): it is ZX / AL in Teal. Reading the previews with the null id crashed this
-  // screen on every phone still on the default icon (12/12)
-  const looks = WORD_PREVIEWS[current ?? 'ZxalTeal'] ?? WORD_PREVIEWS.ZxalTeal;
   const iconTile = (icon: AppIcon) => {
     const on = icon.id === current;
     return (
@@ -82,71 +74,6 @@ export function AppIconScreen() {
         contentContainerStyle={{ paddingTop: pad.top + 8, paddingBottom: pad.bottom + pad.endPadding, paddingHorizontal: 16, width: '100%', maxWidth: 560, alignSelf: 'center' }}
       >
         <PageHeader title={t('settings.appIcon')} />
-        {/* A wordmark icon is in use: its three looks (light, dark, clear) side by side. Only iOS has the three looks. */}
-        {word && shapeInfo && Platform.OS === 'ios' && (
-          <View style={styles.looks}>
-            <View style={styles.look}>
-              <Image source={looks.light} style={styles.lookIcon} />
-              <Text style={[styles.lookLabel, { color: theme.colors.textSecondary }]}>{t('appIcon.light')}</Text>
-            </View>
-            <View style={styles.look}>
-              <Image source={looks.dark} style={[styles.lookIcon, styles.lookEdge]} />
-              <Text style={[styles.lookLabel, { color: theme.colors.textSecondary }]}>{t('appIcon.dark')}</Text>
-            </View>
-            <View style={styles.look}>
-              <LinearGradient colors={['#3B2A78', '#B0457A', '#F0A04B']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.lookIcon}>
-                <Image source={shapeInfo.clear} style={styles.lookFill} />
-              </LinearGradient>
-              <Text style={[styles.lookLabel, { color: theme.colors.textSecondary }]}>{t('appIcon.clear')}</Text>
-            </View>
-          </View>
-        )}
-        <Group label={t('appIcon.shape')} color={GROUP_COLORS.sky}>
-          <View style={styles.shapes}>
-            {WORD_SHAPES.map((sh) => {
-              const on = word?.shape === sh.key;
-              const preview = WORD_PREVIEWS[wordIconId(sh.key, word?.color ?? 'Indigo') ?? 'ZxalTeal'].light;
-              return (
-                <Tap
-                  kind="row"
-                  radius={16}
-                  key={sh.key}
-                  onPress={() => pickShape(sh.key)}
-                  disabled={busy}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: on }}
-                  accessibilityLabel={sh.label}
-                  style={[styles.shape, { borderColor: on ? ring : 'transparent' }]}
-                >
-                  <Image source={preview} style={styles.icon} />
-                  <Text style={[styles.shapeLabel, { color: on ? theme.colors.text : theme.colors.textSecondary }]}>{sh.label}</Text>
-                </Tap>
-              );
-            })}
-          </View>
-        </Group>
-        <Group label={t('appIcon.colour')} color={GROUP_COLORS.pink}>
-          <View style={styles.dots}>
-            {WORD_COLORS.map((c) => {
-              const on = word?.color === c.key;
-              return (
-                <Tap
-                  kind="row"
-                  radius={24}
-                  key={c.key}
-                  onPress={() => pickColor(c.key)}
-                  disabled={busy}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: on }}
-                  accessibilityLabel={c.key}
-                  style={[styles.dotHit, { borderColor: on ? ring : 'transparent' }]}
-                >
-                  <LinearGradient colors={c.swatch} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.dot} />
-                </Tap>
-              );
-            })}
-          </View>
-        </Group>
         <Group label={t('appIcon.partner')} color={GROUP_COLORS.sky}>
           <View style={styles.grid}>{PARTNER_ICONS.map(iconTile)}</View>
         </Group>
