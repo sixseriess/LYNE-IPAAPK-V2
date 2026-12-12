@@ -53,7 +53,15 @@ npm ci
 npx expo start
 ```
 
-For native builds, configure your own Expo Application Services (EAS) project before running EAS Build for iOS or Android.
+### Build with GitHub Actions
+
+The repository includes a GitHub Actions workflow that builds both platforms without requiring an EAS project link:
+
+1. Open **Actions → Build test apps** and choose **Run workflow**, or push a commit whose message contains `[build]`.
+2. Wait for Android and iOS jobs to finish.
+3. Download the APKs and unsigned IPA from the generated GitHub Release. The iOS IPA must be signed with a supported sideloading tool before installation.
+
+EAS project linking is only needed for EAS Build and OTA updates; it is not required by the included native GitHub Actions build workflow.
 
 ## Credits and license
 
