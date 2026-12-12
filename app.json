@@ -468,20 +468,9 @@
       ]
     ],
     "runtimeVersion": "1.4.0",
-    "updates": {
-      "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0,
-      "requestHeaders": {
-        "expo-channel-name": "preview"
-      },
-      "url": "https://u.expo.dev/7f4dcbef-7a9b-43e4-8cd6-6b6674c0ad03"
-    },
     "extra": {
-      "eas": {
-        "projectId": "7f4dcbef-7a9b-43e4-8cd6-6b6674c0ad03"
-      }
+      "eas": {}
     },
-    "owner": "tysonneee",
     "scheme": "lyne"
   }
 }
