@@ -147,7 +147,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
       <Animated.View style={[{ flex: 1, alignItems: 'center', justifyContent: 'center' }, headStyle]}>
         <Hard radius={14} offset={4} outer={{ transform: [{ rotate: '-6deg' }], marginBottom: 18 }} style={{ backgroundColor: OB.acc, borderRadius: 14, borderWidth: 3, paddingHorizontal: 16, paddingTop: 5, paddingBottom: 3 }}>
           <Text allowFontScaling={false} style={{ fontFamily: DISPLAY_FONT, fontWeight: 'normal', fontSize: 34 * scale, color: OB.ink, includeFontPadding: false }}>
-            ZYX
+            LYNE
           </Text>
         </Hard>
         <Headline size={58 * scale} style={{ textAlign: 'center' }}>{'Your music,\nyour way'}</Headline>
