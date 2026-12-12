@@ -773,7 +773,7 @@ function Boot({ children }: { children: React.ReactNode }) {
       clearTimeout(cap);
     };
   }, [ready]);
-  // 12/12 (Tyson): the opening screen. The default ZX AL icon, 200 pt, on the icon's own background fills the screen
+  // 12/12: the opening screen uses the LYNE app icon in both light and dark mode
   // (cream by day, near-black when the phone is in dark mode, the same pair iOS uses for the icon). It stays at least
   // OPEN_MIN_MS and until the app is ready to show Home (never past BOOT_MAX_MS), then fades softly into the app.
   const [minOk, setMinOk] = useState(false);
@@ -790,8 +790,8 @@ function Boot({ children }: { children: React.ReactNode }) {
     <>
       {ready && children}
       {(!ready || !minOk) && (
-        <RAnimated.View exiting={FadeOut.duration(360)} style={[StyleSheet.absoluteFill, { zIndex: 2000, elevation: 2000, backgroundColor: night ? '#0B0B0F' : '#F2E7C9', alignItems: 'center', justifyContent: 'center' }]} accessibilityLabel="ZYX">
-          <Image source={night ? require('./assets/app-icons/zxal-teal-dark.png') : require('./assets/icon.png')} fadeDuration={0} onLoadEnd={dropSplash} style={{ width: 200, height: 200 }} />
+        <RAnimated.View exiting={FadeOut.duration(360)} style={[StyleSheet.absoluteFill, { zIndex: 2000, elevation: 2000, backgroundColor: night ? '#0B0B0F' : '#F2E7C9', alignItems: 'center', justifyContent: 'center' }]} accessibilityLabel="LYNE">
+          <Image source=require('./assets/icon.png') fadeDuration={0} onLoadEnd={dropSplash} style={{ width: 200, height: 200 }} />
         </RAnimated.View>
       )}
     </>
@@ -817,7 +817,7 @@ export default function App() {
               <Boot>
                 {/* Tự kiểm tra và tải bản cập nhật (không cần cài lại app) */}
                 <AppUpdater />
-                {/* Chưa đăng nhập: màn đăng nhập (Khách / Tài khoản ZYX / Google) */}
+                {/* Sign-in and account entry */}
                 <AuthGate>
                   <ThemeTransition>
                     <Root />
