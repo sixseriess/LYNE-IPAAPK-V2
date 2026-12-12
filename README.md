@@ -4,6 +4,8 @@
 
 # LYNE
 
+**Current app version: 1.4.0**
+
 **A music player for iPhone and Android that cares how your music looks as much as how it sounds.**
 
 [![Download](https://img.shields.io/github/v/release/sixseriess/LYNE-IPAAPK-V2?label=Download&style=for-the-badge&color=8B5A2B)](https://github.com/sixseriess/LYNE-IPAAPK-V2/releases)
