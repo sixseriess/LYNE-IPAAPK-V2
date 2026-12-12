@@ -270,7 +270,7 @@
             }
           },
           {
-            "name": "LYNE Indigo",
+            "name": "LYNE-Indigo",
             "ios": {
               "light": "./assets/app-icons/zyx-indigo.png",
               "dark": "./assets/app-icons/zyx-indigo-dark.png",
@@ -282,7 +282,7 @@
             }
           },
           {
-            "name": "LYNE Violet",
+            "name": "LYNE-Violet",
             "ios": {
               "light": "./assets/app-icons/zyx-violet.png",
               "dark": "./assets/app-icons/zyx-violet-dark.png",
@@ -294,7 +294,7 @@
             }
           },
           {
-            "name": "LYNE Teal",
+            "name": "LYNE-Teal",
             "ios": {
               "light": "./assets/app-icons/zyx-teal.png",
               "dark": "./assets/app-icons/zyx-teal-dark.png",
@@ -306,7 +306,7 @@
             }
           },
           {
-            "name": "LYNE Rose",
+            "name": "LYNE-Rose",
             "ios": {
               "light": "./assets/app-icons/zyx-rose.png",
               "dark": "./assets/app-icons/zyx-rose-dark.png",
@@ -318,7 +318,7 @@
             }
           },
           {
-            "name": "LYNE Ember",
+            "name": "LYNE-Ember",
             "ios": {
               "light": "./assets/app-icons/zyx-ember.png",
               "dark": "./assets/app-icons/zyx-ember-dark.png",
@@ -330,7 +330,7 @@
             }
           },
           {
-            "name": "LYNE Moss",
+            "name": "LYNE-Moss",
             "ios": {
               "light": "./assets/app-icons/zyx-moss.png",
               "dark": "./assets/app-icons/zyx-moss-dark.png",
@@ -342,7 +342,7 @@
             }
           },
           {
-            "name": "LYNE Indigo Classic",
+            "name": "LYNE-Indigo-Classic",
             "ios": {
               "light": "./assets/app-icons/zxal-indigo.png",
               "dark": "./assets/app-icons/zxal-indigo-dark.png",
@@ -354,7 +354,7 @@
             }
           },
           {
-            "name": "LYNE Violet Classic",
+            "name": "LYNE-Violet-Classic",
             "ios": {
               "light": "./assets/app-icons/zxal-violet.png",
               "dark": "./assets/app-icons/zxal-violet-dark.png",
@@ -366,7 +366,7 @@
             }
           },
           {
-            "name": "LYNE Teal Classic",
+            "name": "LYNE-Teal-Classic",
             "ios": {
               "light": "./assets/app-icons/zxal-teal.png",
               "dark": "./assets/app-icons/zxal-teal-dark.png",
@@ -378,7 +378,7 @@
             }
           },
           {
-            "name": "LYNE Rose Classic",
+            "name": "LYNE-Rose-Classic",
             "ios": {
               "light": "./assets/app-icons/zxal-rose.png",
               "dark": "./assets/app-icons/zxal-rose-dark.png",
@@ -390,7 +390,7 @@
             }
           },
           {
-            "name": "LYNE Ember Classic",
+            "name": "LYNE-Ember-Classic",
             "ios": {
               "light": "./assets/app-icons/zxal-ember.png",
               "dark": "./assets/app-icons/zxal-ember-dark.png",
@@ -402,7 +402,7 @@
             }
           },
           {
-            "name": "LYNE Moss Classic",
+            "name": "LYNE-Moss-Classic",
             "ios": {
               "light": "./assets/app-icons/zxal-moss.png",
               "dark": "./assets/app-icons/zxal-moss-dark.png",
@@ -414,7 +414,7 @@
             }
           },
           {
-            "name": "LYNE Christmas Classic",
+            "name": "LYNE-Christmas-Classic",
             "ios": "./assets/app-icons/zxal-christmas.png",
             "android": {
               "foregroundImage": "./assets/app-icons/zxal-christmas-android-fg.png",
