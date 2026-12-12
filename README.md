@@ -77,3 +77,7 @@ Alternate app icon identifiers use hyphens so the generated iOS property list re
 ### LYNE branding
 
 Legacy ZYX wordmark icon choices have been removed from the app icon picker. The default iOS light, dark, and tinted appearances now use the LYNE app icon; community partner artwork remains available with creator credit.
+
+### LYNE rebrand follow-up
+
+Visible Settings, dock, admin-device, and diagnostic-log labels use LYNE. The Settings admin check now safely handles unavailable or failed requests so a network error does not interrupt opening Settings.
