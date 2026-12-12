@@ -176,7 +176,7 @@ export function SettingsScreen({ asPage = false }: { asPage?: boolean }) {
     </>
   );
 
-  // 2. Support ZYX: a plain card like the others (the pink–violet gradient is gone), thin bar toward the next milestone
+  // 2. Support: a plain card like the others (the pink–violet gradient is gone), thin bar toward the next milestone
   const supportCard = (
     <SupportCard
       hint={next ? t('settings.supportNext', { name: theme.language === 'vi' ? next.titleVi : next.titleEn }) : t('settings.supportHint')}
@@ -246,7 +246,7 @@ export function SettingsScreen({ asPage = false }: { asPage?: boolean }) {
       {/* Only the admin account sees this (the server also refuses everyone else) */}
       {isAdmin && <Row first={!IS_LAB} left={<IconTile name="shield-checkmark" />} title="Admin" hint="Devices, health, logs" onPress={() => push({ type: 'admin' })} right={<Chevron />} />}
       {/* Tap to share / copy it (handy when reporting a bug) */}
-      <Row first={!IS_LAB && !isAdmin} left={<IconTile name="information-circle" />} title={t('settings.version')} hint={versionText || '…'} onPress={() => versionText && Share.share({ message: `ZYX ${versionText}` }).catch(() => {})} />
+      <Row first={!IS_LAB && !isAdmin} left={<IconTile name="information-circle" />} title={t('settings.version')} hint={versionText || '…'} onPress={() => versionText && Share.share({ message: `LYNE ${versionText}` }).catch(() => {})} />
     </Group>
   );
 
