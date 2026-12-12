@@ -46,7 +46,10 @@ export const APP_ICONS: AppIcon[] = [
 // The app's default icon and the colour/seasonal collections above use LYNE branding.
 // Legacy ZYX wordmark artwork is intentionally no longer offered.
 
-// Partner icons (12/12): icons made for ZYX by people from the community, credited by name.
+// Legacy ZYX seasonal artwork is no longer offered.
+export const SEASONAL_ICONS: AppIcon[] = [];
+
+// Partner icons remain available and credited to their creators.
 // A new icon is a native change: it can only be set on builds made after it was added (v1.4.0 and later).
 export const PARTNER_ICONS: AppIcon[] = [
   { id: 'PartnerRain', label: 'Rainy glass', by: 'z4nex', preview: require('../../assets/app-icons/previews/z4nex-rain.png') },
