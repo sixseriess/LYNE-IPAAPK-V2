@@ -68,3 +68,7 @@ EAS project linking is only needed for EAS Build and OTA updates; it is not requ
 ## Credits and license
 
 LYNE is a rebrand and continuation based on **ZYX v1.4.0** by Henry Wizzrd. The original project is distributed under the MIT License; the copyright and license notice are retained in [LICENSE](LICENSE). See the original [ZYX project](https://github.com/henrywizzrd/zyx) for upstream history.
+
+### iOS build note
+
+Alternate app icon identifiers use hyphens so the generated iOS property list remains valid during CocoaPods installation.
