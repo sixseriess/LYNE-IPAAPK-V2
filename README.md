@@ -72,3 +72,8 @@ LYNE is a rebrand and continuation based on **ZYX v1.4.0** by Henry Wizzrd. The 
 ### iOS build note
 
 Alternate app icon identifiers use hyphens so the generated iOS property list remains valid during CocoaPods installation.
+
+
+### LYNE branding
+
+Legacy ZYX wordmark icon choices have been removed from the app icon picker. The default iOS light, dark, and tinted appearances now use the LYNE app icon; community partner artwork remains available with creator credit.
