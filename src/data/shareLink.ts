@@ -1,7 +1,7 @@
 // Playlist share links (feedback from snow_cloud, 05/12). For now plain lyne:// links (the scheme is already in the
-// build): pasted in Safari / Notes they open ZYX on the right page. Chat apps (Discord, Messenger) don't make lyne://
+// build): pasted in Safari / Notes they open LYNE on the right page. Chat apps (Discord, Messenger) don't make lyne://
 // tappable; an https redirect page can come later.
-//   lyne://s/<id>              someone's public playlist on the ZYX server (shared_playlists.id)
+//   lyne://s/<id>              someone's public playlist on the LYNE server (shared_playlists.id)
 //   lyne://yt/playlist/<id>    a YouTube Music playlist
 //   lyne://yt/album/<id>       a YouTube Music album
 //   lyne://u/<id>              a user's profile (profile card Share button and the profile QR code, 07/12)
@@ -35,7 +35,7 @@ export async function linkForMyPlaylist(localId: string): Promise<{ url: string;
 
 // lyne://… → the page to open, or null when it isn't one of ours
 export function pageForLink(url: string): Page | null {
-  const m = url.match(/^zyx:\/\/([^?#]*)/i);
+  const m = url.match(/^lyne:\/\/([^?#]*)/i);
   if (!m) return null;
   const parts = m[1].split('/').filter(Boolean).map(decodeURIComponent);
   if (parts[0] === 'u' && parts[1] && /^[0-9a-f-]{36}$/i.test(parts[1])) return { type: 'user', id: parts[1] };
