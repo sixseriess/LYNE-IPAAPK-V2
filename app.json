@@ -447,14 +447,6 @@
         }
       ],
       [
-        "@sentry/react-native/expo",
-        {
-          "url": "https://de.sentry.io/",
-          "organization": "zyx-sg",
-          "project": "react-native"
-        }
-      ],
-      [
         "expo-splash-screen",
         {
           "image": "./assets/icon.png",
