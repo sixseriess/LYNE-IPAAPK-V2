@@ -12,7 +12,7 @@ import { useT } from '../i18n';
 import { FrostFill } from './kit/FrostFill';
 import { GlassFill, glassShadow } from './Glass';
 import { Tap } from './Tap';
-import { APP_ICONS, SEASONAL_ICONS, WORD_PREVIEWS, appIconsAvailable, currentAppIcon, parseWordIcon } from '../data/appIcons';
+import { APP_ICONS, SEASONAL_ICONS, appIconsAvailable, currentAppIcon } from '../data/appIcons';
 import { useNavStack } from '../nav/Nav';
 
 type ThemeT = ReturnType<typeof useTheme>['theme'];
@@ -65,14 +65,14 @@ export function ProfileHero({
 }
 
 // The icon the home screen shows, as a preview picture (dark variant on a dark theme) and a short name
-function useIconNow(dark: boolean) {
+function useIconNow(_dark: boolean) {
   const stack = useNavStack();
-  // re-read when a page closes: the App icon page may have changed it
+  // Re-read when a page closes: the App icon page may have changed it.
   const id = React.useMemo(() => currentAppIcon(), [stack]); // eslint-disable-line react-hooks/exhaustive-deps
-  const word = WORD_PREVIEWS[id ?? 'ZxalTeal'];
-  if (word) return { src: dark ? word.dark : word.light, label: parseWordIcon(id)?.color ?? 'Teal' };
   const other = [...APP_ICONS, ...SEASONAL_ICONS].find((i) => i.id === id);
-  return { src: other?.preview ?? WORD_PREVIEWS.ZxalTeal.light, label: other?.label ?? 'Teal' };
+  // APP_ICONS always includes the LYNE default icon as its first entry.
+  const fallback = APP_ICONS[0];
+  return { src: other?.preview ?? fallback.preview, label: other?.label ?? fallback.label };
 }
 
 // A tiny phone screen in the current theme's colours: the room each preview draws in
@@ -172,7 +172,7 @@ export function LookTiles({ onTheme, onDock, onIcon, onPlayer }: { onTheme: () =
       onPress: onPlayer,
       haptic: 'select',
     },
-    { key: 'dock', title: t('settings.dock'), value: theme.dock.mode === 'bar' ? t('settings.dockBar') : theme.dock.mode === 'apple' ? 'Apple' : 'ZYX', preview: <DockPreview />, onPress: onDock },
+    { key: 'dock', title: t('settings.dock'), value: theme.dock.mode === 'bar' ? t('settings.dockBar') : theme.dock.mode === 'apple' ? 'Apple' : 'LYNE', preview: <DockPreview />, onPress: onDock },
   ];
   // hidden on builds without the native icon module (older installs that got this code by OTA update)
   if (appIconsAvailable()) tiles.push({ key: 'icon', title: t('settings.tile.icon'), value: icon.label, preview: <IconPreview src={icon.src} />, onPress: onIcon });
