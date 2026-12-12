@@ -49,12 +49,17 @@ export function useIsAdmin() {
     if (!id) return setV(false);
     if (adminCache?.id === id) return setV(adminCache.v);
     let alive = true;
-    sb()
-      .rpc('is_admin')
-      .then(({ data }) => {
+    void (async () => {
+      try {
+        const { data } = await sb().rpc('is_admin');
         adminCache = { id, v: data === true };
         if (alive) setV(data === true);
-      });
+      } catch {
+        // Settings must remain usable if the admin check is unavailable or offline.
+        adminCache = { id, v: false };
+        if (alive) setV(false);
+      }
+    })();
     return () => {
       alive = false;
     };
