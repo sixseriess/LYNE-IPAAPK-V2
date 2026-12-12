@@ -1,82 +1,60 @@
 <div align="center">
 
-<img src="assets/icon.png" width="128" alt="ZYX app icon" />
+<img src="assets/icon.png" width="128" alt="LYNE app icon" />
 
-# ZYX
+# LYNE
 
 **A music player for iPhone and Android that cares how your music looks as much as how it sounds.**
 
-[![Download](https://img.shields.io/github/v/release/henrywizzrd/zyx?label=Download&style=for-the-badge&color=8B5A2B)](https://github.com/henrywizzrd/zyx/releases/latest)
-[![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/stmhyUDurQ)
+[![Download](https://img.shields.io/github/v/release/sixseriess/LYNE-IPAAPK-V2?label=Download&style=for-the-badge&color=8B5A2B)](https://github.com/sixseriess/LYNE-IPAAPK-V2/releases)
 ![Platforms](https://img.shields.io/badge/iOS%20%7C%20Android-1f1f1f?style=for-the-badge)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3d3d3d?style=for-the-badge)](LICENSE)
 
 </div>
 
 <p align="center">
-  <img src="docs/donate.png" width="100%" alt="Enjoying ZYX? Buy me a coffee: Vietcombank QR code for Vietnam, PayPal QR code for everywhere else" />
+  <img src="docs/screenshots/portrait.png" width="100%" alt="LYNE music library and player" />
 </p>
 <p align="center">
-  <a href="https://paypal.me/Tysonneee"><img src="https://img.shields.io/badge/Donate-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate with PayPal" /></a>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/portrait.png" width="100%" alt="ZYX library in Pop, vinyl player and synced lyrics" />
+  <img src="docs/screenshots/landscape-player.png" width="80%" alt="LYNE player with synced lyrics in landscape" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/landscape-player.png" width="80%" alt="Vinyl player with synced lyrics in landscape" />
-</p>
-<p align="center">
-  <img src="docs/screenshots/landscape-home.png" width="49%" alt="Home screen in landscape with the vertical dock" />
-  <img src="docs/screenshots/landscape-lyrics.png" width="49%" alt="Pop player with synced lyrics in landscape" />
+  <img src="docs/screenshots/landscape-home.png" width="49%" alt="LYNE home screen in landscape" />
+  <img src="docs/screenshots/landscape-lyrics.png" width="49%" alt="LYNE synced lyrics in landscape" />
 </p>
 
 ---
 
 ## Features
 
-- **Vinyl player** — the album spins on a record, with a curved time bar around it and a smoke background tinted by the album art.
-- **Live themes** — Smoke, Snow, Sakura, Aurora, Rain, Neon, Starry and more, each with its own moving background.
-- **Apple Music–style dock** — a glass tab bar with a sliding highlight, and a vertical dock with a pill-shaped mini player when you turn your phone sideways.
+- **Vinyl player** — album artwork, a spinning record, and an art-tinted atmosphere.
+- **Live themes** — animated visual themes and backgrounds.
+- **Glass navigation** — a translucent tab bar and a vertical dock with a mini player in landscape.
 - **Lyrics** while you listen.
-- **Offline listening** — download a whole album or playlist with one tap. The button turns green once everything is saved.
-- **Built-in log** — send a bug report in a few taps.
+- **Offline listening** — save albums and playlists for offline playback.
+- **Built-in log** — prepare a bug report from the app.
 
 ## Install
 
-Get the files from the [latest release](https://github.com/henrywizzrd/zyx/releases/latest).
+Official LYNE builds will be published in the [GitHub Releases](https://github.com/sixseriess/LYNE-IPAAPK-V2/releases) page when available.
 
 ### Android
-1. Download `Zyx.apk` on your phone.
-2. Open it and tap **Install**. If Android asks, allow your browser to install apps.
+Download the LYNE APK from Releases, open it on your phone, and follow Android's installation prompts.
 
 ### iPhone
-ZYX isn't on the App Store yet, so you sign the app yourself:
-1. Download `Zyx-unsigned.ipa`.
-2. Sign and install it with ESign, [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io).
-
-After the first install, updates arrive inside the app — close and reopen it to apply them.
-
-> Used a test build before v1.1.0? Uninstall it first, then install the new version.
-
-## Report a bug
-
-1. In the app, open **Settings › Log**.
-2. Tap share and post the log with a short description of what happened in our [Discord](https://discord.gg/stmhyUDurQ).
+Download the LYNE IPA from Releases and sign/install it with a supported sideloading tool such as [SideStore](https://sidestore.io), [Sideloadly](https://sideloadly.io), or [AltStore](https://altstore.io).
 
 ## Build from source
 
-You'll need Node.js 22. iOS builds need a Mac with Xcode; Android builds need JDK 17 and the Android SDK.
+This project uses Expo and React Native. Install the dependencies with:
 
 ```bash
-git clone https://github.com/henrywizzrd/zyx.git
-cd zyx
 npm ci
-npx expo run:ios       # or: npx expo run:android
+npx expo start
 ```
 
-ZYX is built with Expo and React Native. Pull requests are welcome — for big changes, please open an issue first so we can talk it through.
+For native builds, configure your own Expo Application Services (EAS) project before running EAS Build for iOS or Android.
 
-## License
+## Credits and license
 
-[MIT](LICENSE) © Henry Wizzrd. You're free to use and change the code, as long as you keep the copyright notice.
+LYNE is a rebrand and continuation based on **ZYX v1.4.0** by Henry Wizzrd. The original project is distributed under the MIT License; the copyright and license notice are retained in [LICENSE](LICENSE). See the original [ZYX project](https://github.com/henrywizzrd/zyx) for upstream history.
