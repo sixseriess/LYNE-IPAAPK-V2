@@ -202,7 +202,7 @@ export function LookTiles({ onTheme, onDock, onIcon, onPlayer }: { onTheme: () =
   );
 }
 
-// Support ZYX: the same card as the others, only the heart keeps a colour; a thin bar toward the next milestone
+// Support: the same card as the others, only the heart keeps a colour; a thin bar toward the next milestone
 export function SupportCard({ hint, pct, amount, onPress }: { hint: string; pct: number | null; amount: string; onPress: () => void }) {
   const { theme } = useTheme();
   const t = useT();
