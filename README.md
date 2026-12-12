@@ -84,3 +84,6 @@ Visible Settings, dock, admin-device, and diagnostic-log labels use LYNE. The Se
 
 
 <!-- Settings icon preview crash fix: Settings now uses the LYNE default icon preview after legacy ZYX wordmark previews were removed. -->
+
+
+<!-- [build] Rebuild LYNE after remaining welcome-screen branding cleanup -->
