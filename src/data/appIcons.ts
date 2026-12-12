@@ -43,49 +43,8 @@ export const APP_ICONS: AppIcon[] = [
   { id: 'Christmas', label: 'Christmas', preview: require('../../assets/app-icons/previews/christmas.png') },
 ];
 
-// Wordmark icons (10/12/2026): two letter shapes, each in six colours. The user picks a shape and a colour and the app
-// switches to the icon named <shape><colour> in app.json. iOS gets three files per icon (light, dark, tinted); the
-// colours cannot be mixed at run time, every combination is built into the app.
-export type WordShape = 'Zyx' | 'Zxal';
-export type WordColor = 'Indigo' | 'Violet' | 'Teal' | 'Rose' | 'Ember' | 'Moss';
-export const WORD_SHAPES: { key: WordShape; label: string; clear: ImageSourcePropType }[] = [
-  { key: 'Zyx', label: 'ZY / X', clear: require('../../assets/app-icons/previews/zyx-clear.png') },
-  { key: 'Zxal', label: 'ZX / AL', clear: require('../../assets/app-icons/previews/zxal-clear.png') },
-];
-// swatch: light, main and deep tone of the colour (the dot in the picker is a gradient of the three)
-export const WORD_COLORS: { key: WordColor; swatch: [string, string, string] }[] = [
-  { key: 'Indigo', swatch: ['#8C9BF0', '#4C5CC4', '#2F3C93'] },
-  { key: 'Violet', swatch: ['#B9A0F5', '#7B57CF', '#57379F'] },
-  { key: 'Teal', swatch: ['#7FD6D0', '#2C9399', '#16656C'] },
-  { key: 'Rose', swatch: ['#F3A3BF', '#C4567F', '#93345C'] },
-  { key: 'Ember', swatch: ['#F6B77E', '#CF7434', '#9A4A1C'] },
-  { key: 'Moss', swatch: ['#A0D9A6', '#4C9360', '#2F6540'] },
-];
-export const WORD_PREVIEWS: Record<string, { light: ImageSourcePropType; dark: ImageSourcePropType }> = {
-  ZyxIndigo: { light: require('../../assets/app-icons/previews/zyx-indigo.png'), dark: require('../../assets/app-icons/previews/zyx-indigo-dark.png') },
-  ZyxViolet: { light: require('../../assets/app-icons/previews/zyx-violet.png'), dark: require('../../assets/app-icons/previews/zyx-violet-dark.png') },
-  ZyxTeal: { light: require('../../assets/app-icons/previews/zyx-teal.png'), dark: require('../../assets/app-icons/previews/zyx-teal-dark.png') },
-  ZyxRose: { light: require('../../assets/app-icons/previews/zyx-rose.png'), dark: require('../../assets/app-icons/previews/zyx-rose-dark.png') },
-  ZyxEmber: { light: require('../../assets/app-icons/previews/zyx-ember.png'), dark: require('../../assets/app-icons/previews/zyx-ember-dark.png') },
-  ZyxMoss: { light: require('../../assets/app-icons/previews/zyx-moss.png'), dark: require('../../assets/app-icons/previews/zyx-moss-dark.png') },
-  ZxalIndigo: { light: require('../../assets/app-icons/previews/zxal-indigo.png'), dark: require('../../assets/app-icons/previews/zxal-indigo-dark.png') },
-  ZxalViolet: { light: require('../../assets/app-icons/previews/zxal-violet.png'), dark: require('../../assets/app-icons/previews/zxal-violet-dark.png') },
-  ZxalTeal: { light: require('../../assets/app-icons/previews/zxal-teal.png'), dark: require('../../assets/app-icons/previews/zxal-teal-dark.png') },
-  ZxalRose: { light: require('../../assets/app-icons/previews/zxal-rose.png'), dark: require('../../assets/app-icons/previews/zxal-rose-dark.png') },
-  ZxalEmber: { light: require('../../assets/app-icons/previews/zxal-ember.png'), dark: require('../../assets/app-icons/previews/zxal-ember-dark.png') },
-  ZxalMoss: { light: require('../../assets/app-icons/previews/zxal-moss.png'), dark: require('../../assets/app-icons/previews/zxal-moss-dark.png') },
-};
-export const wordIconId = (shape: WordShape, color: WordColor): string | null => (shape === 'Zxal' && color === 'Teal' ? null : `${shape}${color}`);
-export function parseWordIcon(id: string | null): { shape: WordShape; color: WordColor } | null {
-  if (id === null) return { shape: 'Zxal', color: 'Teal' }; // the app's own icon is ZX / AL in Teal (10/12)
-  if (!WORD_PREVIEWS[id]) return null;
-  const shape: WordShape = id.startsWith('Zxal') ? 'Zxal' : 'Zyx';
-  return { shape, color: id.slice(shape.length) as WordColor };
-}
-// Seasonal icons drawn for the wordmark
-export const SEASONAL_ICONS: AppIcon[] = [
-  { id: 'ZxalChristmas', label: 'Christmas', preview: require('../../assets/app-icons/previews/zxal-christmas.png') },
-];
+// The app's default icon and the colour/seasonal collections above use LYNE branding.
+// Legacy ZYX wordmark artwork is intentionally no longer offered.
 
 // Partner icons (12/12): icons made for ZYX by people from the community, credited by name.
 // A new icon is a native change: it can only be set on builds made after it was added (v1.4.0 and later).
