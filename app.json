@@ -270,7 +270,7 @@
             }
           },
           {
-            "name": "ZyxIndigo",
+            "name": "LYNE Indigo",
             "ios": {
               "light": "./assets/app-icons/zyx-indigo.png",
               "dark": "./assets/app-icons/zyx-indigo-dark.png",
@@ -282,7 +282,7 @@
             }
           },
           {
-            "name": "ZyxViolet",
+            "name": "LYNE Violet",
             "ios": {
               "light": "./assets/app-icons/zyx-violet.png",
               "dark": "./assets/app-icons/zyx-violet-dark.png",
@@ -294,7 +294,7 @@
             }
           },
           {
-            "name": "ZyxTeal",
+            "name": "LYNE Teal",
             "ios": {
               "light": "./assets/app-icons/zyx-teal.png",
               "dark": "./assets/app-icons/zyx-teal-dark.png",
@@ -306,7 +306,7 @@
             }
           },
           {
-            "name": "ZyxRose",
+            "name": "LYNE Rose",
             "ios": {
               "light": "./assets/app-icons/zyx-rose.png",
               "dark": "./assets/app-icons/zyx-rose-dark.png",
@@ -318,7 +318,7 @@
             }
           },
           {
-            "name": "ZyxEmber",
+            "name": "LYNE Ember",
             "ios": {
               "light": "./assets/app-icons/zyx-ember.png",
               "dark": "./assets/app-icons/zyx-ember-dark.png",
@@ -330,7 +330,7 @@
             }
           },
           {
-            "name": "ZyxMoss",
+            "name": "LYNE Moss",
             "ios": {
               "light": "./assets/app-icons/zyx-moss.png",
               "dark": "./assets/app-icons/zyx-moss-dark.png",
@@ -434,14 +434,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "ZYX cần truy cập ảnh để bạn chọn ảnh đại diện và ảnh bìa cho profile.",
-          "cameraPermission": "ZYX cần dùng camera để bạn chụp ảnh đại diện và ảnh bìa cho profile."
+          "photosPermission": "LYNE cần truy cập ảnh để bạn chọn ảnh đại diện và ảnh bìa cho profile.",
+          "cameraPermission": "LYNE cần dùng camera để bạn chụp ảnh đại diện và ảnh bìa cho profile."
         }
       ],
       [
         "expo-camera",
         {
-          "cameraPermission": "ZYX cần dùng camera để quét mã QR kết bạn và chụp ảnh cho profile.",
+          "cameraPermission": "LYNE cần dùng camera để quét mã QR kết bạn và chụp ảnh cho profile.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
