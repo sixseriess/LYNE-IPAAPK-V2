@@ -76,12 +76,22 @@ export async function signOut() {
 export type AuthError = 'network' | 'unknown';
 
 export async function usernameExists(username: string): Promise<boolean | AuthError> {
+  const name = cleanUsername(username);
   try {
-    const { data, error } = await sb().rpc('username_exists', { p_username: username });
-    if (error) return isNetwork(error) ? 'network' : 'unknown';
-    return !!data;
-  } catch {
-    return 'network';
+    const { data, error } = await sb().rpc('username_exists', { p_username: name });
+    if (!error) return !!data;
+
+    // Older Supabase projects may not have the RPC installed yet.
+    // Fall back to the public profiles lookup so the username step can still proceed.
+    try {
+      const fallback = await sb().from('profiles').select('id').eq('username', name).limit(1).maybeSingle();
+      if (!fallback.error) return !!fallback.data;
+      return isNetwork(fallback.error) || isNetwork(error) ? 'network' : 'unknown';
+    } catch (fallbackError) {
+      return isNetwork(fallbackError as { message?: string }) || isNetwork(error) ? 'network' : 'unknown';
+    }
+  } catch (error) {
+    return isNetwork(error as { message?: string }) ? 'network' : 'unknown';
   }
 }
 
